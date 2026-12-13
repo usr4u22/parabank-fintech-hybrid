@@ -1,5 +1,5 @@
 // TestRunner.java
-package Runners;
+package runners;
 
 import org.testng.annotations.DataProvider;
 import io.cucumber.testng.AbstractTestNGCucumberTests;
