@@ -1,0 +1,30 @@
+pipeline{
+	agent any
+	triggers{
+		githubPush()
+	}
+}
+
+stages{
+	stage('Checkout Code'){
+		steps{
+			git branch: 'main', url:'https://github.com/usr4u22/parabank-fintech-hybrid.git'
+			
+			
+		}
+	}
+	
+	stage('Run Regression Suite'){
+		steps{
+			sh 'mvn clean test -Dcucumber.filter.tags = "@Regression" -DexecutionMode= remote -Dbrowser= chrome'
+		}
+	}
+}
+
+post{
+	always{
+		publishHTML(target: [allowMissing: false, alwaysLinkToLastBuild: true, keepAll:true, reportDir:'test-output/SparkReport',
+		 reportFiles: 'Spark.html', reportName: 'Parabank Regression Test'])
+	}
+	
+}
