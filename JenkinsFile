@@ -18,12 +18,16 @@ pipeline {
         }
 
         stage('Run Regression Suite') {
-            steps {
-                // Use 'bat' instead of 'sh' if Jenkins is running on Windows
+    steps {
+        script {
+            if (isUnix()) {
                 sh 'mvn clean test -Dcucumber.filter.tags="@Regression" -DexecutionMode=headless'
+            } else {
+                bat 'mvn clean test -Dcucumber.filter.tags="@Regression" -DexecutionMode=headless'
             }
         }
     }
+}
 
     post {
         always {
