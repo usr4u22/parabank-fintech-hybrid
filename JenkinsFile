@@ -13,7 +13,7 @@ pipeline {
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com/YOUR_USERNAME/parabank-fintech-hybrid.git'
+                git branch: 'main', url: 'https://github.com/usr4u22/parabank-fintech-hybrid.git'
             }
         }
 
