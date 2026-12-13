@@ -1,30 +1,40 @@
-pipeline{
-	agent any
-	triggers{
-		githubPush()
-	}
-}
+pipeline {
+    agent any
 
-stages{
-	stage('Checkout Code'){
-		steps{
-			git branch: 'main', url:'https://github.com/usr4u22/parabank-fintech-hybrid.git'
-			
-			
-		}
-	}
-	
-	stage('Run Regression Suite'){
-		steps{
-			sh 'mvn clean test -Dcucumber.filter.tags = "@Regression" -DexecutionMode= remote -Dbrowser= chrome'
-		}
-	}
-}
+    tools {
+        jdk 'JDK17'
+        maven 'Maven3'
+    }
 
-post{
-	always{
-		publishHTML(target: [allowMissing: false, alwaysLinkToLastBuild: true, keepAll:true, reportDir:'test-output/SparkReport',
-		 reportFiles: 'Spark.html', reportName: 'Parabank Regression Test'])
-	}
-	
+    triggers {
+        githubPush()
+    }
+
+    stages {
+        stage('Checkout Code') {
+            steps {
+                git branch: 'main', url: 'https://github.com/YOUR_USERNAME/parabank-fintech-hybrid.git'
+            }
+        }
+
+        stage('Run Regression Suite') {
+            steps {
+                // Use 'bat' instead of 'sh' if Jenkins is running on Windows
+                sh 'mvn clean test -Dcucumber.filter.tags="@Regression" -DexecutionMode=headless'
+            }
+        }
+    }
+
+    post {
+        always {
+            publishHTML(target: [
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: 'test-output/SparkReport',
+                reportFiles: 'Spark.html',
+                reportName: 'ParaBank Regression Report'
+            ])
+        }
+    }
 }
