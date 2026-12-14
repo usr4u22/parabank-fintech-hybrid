@@ -3,17 +3,13 @@
 	thread-count="2">
 	<test name="cucumber BDD Hybrid Suite">
 		<classes>
-			<class name="com.parabank.runners.TestRunner" />
-
-		</class>
-
+			<class name="runners.TestRunner" />
 		</classes>
-
 	</test>
 
 	<test name="TESTNG Datadriven API Suite">
 		<classes>
-			<class name="com.parabank.tests.LoanDataDrivenTest" />
+			<class name="tests.LoanDataDrivenTest" />
 		</classes>
 
 	</test>

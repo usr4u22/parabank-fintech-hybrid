@@ -2,7 +2,7 @@ package Base;
 
 import static io.restassured.RestAssured.given;
 import java.util.Map;
-import Utils.ConfigReader;
+import utils.ConfigReader;
 import io.restassured.builder.RequestSpecBuilder;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;

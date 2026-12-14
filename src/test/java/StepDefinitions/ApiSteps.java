@@ -10,7 +10,7 @@ import org.testng.Assert;
 import Context.TestContext;
 import Payloads.Address;
 import Payloads.Payee;
-import Utils.ExcelReader;
+import utils.ExcelReader;
 import endPoints.AccountService;
 import endPoints.CustomerService;
 import endPoints.LoanService;

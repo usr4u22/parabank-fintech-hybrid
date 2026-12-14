@@ -6,7 +6,7 @@ import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import Utils.ExcelReader;
+import utils.ExcelReader;
 import endPoints.AccountService;
 import endPoints.LoanService;
 import endPoints.MiscService;
