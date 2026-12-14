@@ -7,7 +7,7 @@ import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
         features = "src/test/resources/Features",
-        glue = {"com.parabank.Stepdefinitions", "com.parabank.Hooks"},
+        glue = {"com.parabank.Stepdefinitions", "com.parabank.hooks"},
         plugin = {
                 "pretty",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
