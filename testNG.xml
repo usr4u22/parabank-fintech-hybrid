@@ -3,7 +3,7 @@
 	thread-count="2">
 	<test name="cucumber BDD Hybrid Suite">
 		<classes>
-			<class name="com.parabank.Runners.TestRunner" />
+			<class name="com.parabank.runners.TestRunner" />
 
 		</class>
 
